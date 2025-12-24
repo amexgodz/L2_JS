@@ -1,0 +1,165 @@
+1. function hasTwoCubeSums(n) {
+	//TODO
+  const maxi = Math.cbrt(n);
+  let counter = 0;
+  for (let i = 1;i<maxi;i++)
+    {
+      for (let j =i + 1;j<maxi;j++)
+        {
+          if (n == Math.pow(i,3)+Math.pow(j,3))
+            {
+              counter++;
+                if (counter>=2)
+                  {
+                    return true;
+                  }
+            }
+        }
+    }
+  return false;
+} 
+2. function ipv4Parser(ip, mask){
+  //your code here
+  let tip = ip.split('.');
+  let nb = [];
+  let maskk = mask.split('.')
+  let hi = [];
+  for (let i = 0; i<4; i++)
+    {
+      nb[i] = tip[i] & maskk[i];
+      hi[i] = tip[i] - nb[i];
+    }
+    return [nb.join('.'),hi.join('.')];
+
+}
+3. function whatCentury(year)
+{
+    let century = Math.ceil(year / 100);
+      if (century % 100 >= 11 && century % 100 <= 13) 
+      {
+        return century + "th";
+    }
+    
+    switch (century % 10) {
+        case 1: return century + "st";
+        case 2: return century + "nd";
+        case 3: return century + "rd";
+        default: return century + "th";
+    }
+}
+4. function findMissing(list) 
+{  
+  const step = (list[list.length - 1] - list[0]) / list.length;
+  
+  for (let i = 1; i < list.length; i++) 
+    {
+      const expected = list[0] + i * step;
+      if (list[i] !== expected) 
+        {
+          return expected;
+        }
+    }
+}
+5. function primeFactors(n){
+     let result = "";
+    let factor = 2;
+    
+    while (n > 1) {
+        let count = 0;
+        
+        while (n % factor === 0) {
+            count++;
+            n /= factor;
+        }
+        
+        if (count > 0) {
+            if (count === 1) {
+                result += `(${factor})`;
+            } else {
+                result += `(${factor}**${count})`;
+            }
+        }
+        
+        factor++;
+    }
+    
+    return result;
+}
+6. function toWeirdCase(string){
+  return string.split(' ').map(word => {
+        return word.split('').map((char, index) => {
+            return index % 2 === 0 ? char.toUpperCase() : char.toLowerCase();
+        }).join('');
+    }).join(' ');
+  
+}
+7. function wave(str){
+  let result = [];
+  
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === ' ') continue;
+    
+    let waveStr = str.slice(0, i) + str[i].toUpperCase() + str.slice(i + 1);
+    result.push(waveStr);
+  }
+  
+  return result;
+}
+8. function expandedForm(num) {
+    const numStr = num.toString();
+    let result = [];
+    
+    for (let i = 0; i < numStr.length; i++) {
+        if (numStr[i] !== '0') {
+            result.push(numStr[i] + '0'.repeat(numStr.length - i - 1));
+        }
+    }
+    
+    return result.join(' + ');
+}
+9. function solution(str) {
+    let result = [];
+    
+    for (let i = 0; i < str.length; i += 2) {
+        let pair = str.slice(i, i + 2);
+        if (pair.length === 1) {
+            pair += '_';
+        }
+        result.push(pair);
+    }
+    
+    return result;
+}
+10. function bingo(ticket, win) {
+    let miniWins = 0;
+    
+    for (let i = 0; i < ticket.length; i++) {
+        const [str, num] = ticket[i];
+        let found = false;
+        
+        for (let j = 0; j < str.length; j++) {
+            if (str.charCodeAt(j) === num) {
+                found = true;
+                break;
+            }
+        }
+        
+        if (found) miniWins++;
+    }
+    
+    return miniWins >= win ? 'Winner!' : 'Loser!';
+}
+11. function domainName(url) {
+    url = url.replace(/^(https?:\/\/)?(www\.)?/, '');
+    const domain = url.split('.')[0];
+    return domain;
+}
+12. function isCircleSorted(arr) {
+    let count = 0;
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] > arr[(i + 1) % arr.length]) {
+            count++;
+        }
+    }
+    return count <= 1;
+}
